@@ -69,7 +69,6 @@
         <jhove.modules.pdf.hul.version>1.12.7</jhove.modules.pdf.hul.version>
         <jhove.modules.tiff.hul.version>1.9.5</jhove.modules.tiff.hul.version>
         <myfaces.version>4.1.1</myfaces.version>
-        <mysql.version>8.2.0</mysql.version>
         <pdfbox.version>3.0.7</pdfbox.version>
         <poi.version>5.4.0</poi.version>
         <primefaces.version>13.0.10</primefaces.version>
@@ -90,6 +89,7 @@
         <properties-maven-plugin.version>1.2.1</properties-maven-plugin.version>
         <selenium.version>4.54.0</selenium.version>
         <spring.security.version>7.1.0</spring.security.version>
+        <spring.version>7.0.8</spring.version>
         <flyway-maven-plugin.version>12.11.0</flyway-maven-plugin.version>
         <spotbugs-maven-plugin.version>4.9.8.2</spotbugs-maven-plugin.version>
         <spotbugs-annotations.version>4.9.8</spotbugs-annotations.version>
@@ -265,12 +265,6 @@ from system library in Java 11+ -->
                 <groupId>jaxen</groupId>
                 <artifactId>jaxen</artifactId>
                 <version>${jaxen.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.mysql</groupId>
-                <artifactId>mysql-connector-j</artifactId>
-                <version>${mysql.version}</version>
-                <scope>runtime</scope>
             </dependency>
             <dependency>
                 <groupId>net.sf.barcode4j</groupId>
@@ -780,6 +774,11 @@ from system library in Java 11+ -->
                 <version>${spring.security.version}</version>
             </dependency>
             <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${spring.version}</version>
+            </dependency>
+            <dependency>
                 <!-- spring security dependency used at runtime -->
                 <groupId>org.springframework.webflow</groupId>
                 <artifactId>spring-faces</artifactId>
@@ -1105,11 +1104,6 @@ from system library in Java 11+ -->
                             </configFiles>
                         </configuration>
                         <dependencies>
-                            <dependency>
-                                <groupId>com.mysql</groupId>
-                                <artifactId>mysql-connector-j</artifactId>
-                                <version>${mysql.version}</version>
-                            </dependency>
                             <dependency>
                                 <groupId>org.mariadb.jdbc</groupId>
                                 <artifactId>mariadb-java-client</artifactId>

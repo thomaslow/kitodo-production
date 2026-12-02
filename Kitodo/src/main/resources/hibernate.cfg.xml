@@ -19,23 +19,18 @@
 <hibernate-configuration>
 
     <session-factory>
-        <!-- SQL - Settings -->
-        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <!-- SQL - Settings (MariaDB 10.6 or newer) -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MariaDBDialect</property>
         <property name="hibernate.dialect.storage_engine">innodb</property>
-        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.driver_class">org.mariadb.jdbc.Driver</property>
 
+        <!-- MariaDB Connector/J does not use TLS by default. To enable it, append the
+             driver option sslMode to the URL, for example ?sslMode=verify-full -->
         <property name="hibernate.connection.url">
-            jdbc:mysql://localhost/kitodo?useSSL=false
+            jdbc:mariadb://localhost/kitodo
         </property>
         <property name="hibernate.connection.username">kitodo</property>
         <property name="hibernate.connection.password">kitodo</property>
-        <property name="hibernate.connection.autoReconnect">true</property>
-        <property name="hibernate.connection.autoReconnectForPools">true</property>
-
-        <!-- SSL connection properties -->
-        <property name="hibernate.connection.requireSSL">false</property>
-        <property name="hibernate.connection.verifyServerCertificate">false</property>
-        <property name="hibernate.connection.useSSL">false</property>
 
         <!-- connection pool -->
         <property name="hibernate.c3p0.max_size">5000</property>
@@ -44,7 +39,8 @@
         <property name="hibernate.c3p0.max_statements">0</property>
         <property name="hibernate.c3p0.idle_test_period">10</property>
         <property name="hibernate.c3p0.acquire_increment">1</property>
-        <property name="hibernate.c3p0.validate">true</property>
+        <!-- check each connection before use, so that a broken one (e.g. after a database restart) is replaced -->
+        <property name="hibernate.c3p0.testConnectionOnCheckout">true</property>
 
         <!-- hibernate caching -->
         <property name="hibernate.cache.use_second_level_cache">true</property>
@@ -90,6 +86,7 @@
         <mapping class="org.kitodo.data.database.beans.LtpValidationConfiguration"/>
         <mapping class="org.kitodo.data.database.beans.MappingFile"/>
         <mapping class="org.kitodo.data.database.beans.Process"/>
+        <mapping class="org.kitodo.data.database.beans.DerivedProcess"/>
         <mapping class="org.kitodo.data.database.beans.Project"/>
         <mapping class="org.kitodo.data.database.beans.Property"/>
         <mapping class="org.kitodo.data.database.beans.Role"/>
