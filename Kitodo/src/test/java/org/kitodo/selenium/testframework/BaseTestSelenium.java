@@ -11,6 +11,8 @@
 
 package org.kitodo.selenium.testframework;
 
+import static org.awaitility.Awaitility.await;
+
 import java.io.File;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
@@ -29,11 +31,9 @@ import org.kitodo.FileLoader;
 import org.kitodo.MockDatabase;
 import org.kitodo.config.ConfigCore;
 import org.kitodo.config.enums.ParameterCore;
-import org.kitodo.selenium.testframework.helper.ScreenshotTestWatcher;
+import org.kitodo.selenium.testframework.helper.ScreenshotOnFailureExtension;
 
-import static org.awaitility.Awaitility.await;
-
-@ExtendWith(ScreenshotTestWatcher.class)
+@ExtendWith(ScreenshotOnFailureExtension.class)
 public class BaseTestSelenium {
 
     private static final Logger logger = LogManager.getLogger(BaseTestSelenium.class);
